@@ -1,0 +1,27 @@
+name: Ejecutar calculadora
+
+on:
+  push:
+
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Preparar Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '27'
+
+      - name: Compilar
+        run: javac Calculadora.java CalculadoraTest.java Main.java
+
+      - name: Ejecutar tests
+        run: java -ea CalculadoraTest
+
+      - name: Ejecutar calculadora
+        run: java Main
